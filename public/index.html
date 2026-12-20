@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>Làng Khởi Nguyên - RPG Online Demo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">DỰ ÁN HỌC LẬP TRÌNH GAME WEB</div>
+        <h1>Làng Khởi Nguyên</h1>
+        <p class="subtitle">RPG 2D Pixel · Bản thử nghiệm nhiều người chơi</p>
+      </div>
+      <div class="connection-pill"><span id="connection-dot" class="dot"></span><span id="connection-status">Chưa kết nối</span></div>
+    </header>
+
+    <section class="game-frame" aria-label="Khu vực trò chơi">
+      <div id="game-container"></div>
+
+      <div class="hud hud-left">
+        <div class="player-card">
+          <div class="player-avatar">勇</div>
+          <div class="player-details">
+            <strong id="hud-name">Nhà lữ hành</strong>
+            <span>Cấp 1 · Tân thủ</span>
+          </div>
+        </div>
+        <div class="hp-row"><span>HP</span><div class="bar"><i id="hp-fill"></i></div><b id="hp-text">100/100</b></div>
+      </div>
+
+      <div class="hud hud-right">
+        <div class="online-count"><span class="online-dot"></span><span id="online-count">0</span> người trong làng</div>
+        <section class="chat-panel" aria-label="Khung chat">
+          <div class="chat-heading"><span>Trò chuyện</span><span class="chat-subtitle">Thế giới</span></div>
+          <div id="chat-messages" class="chat-messages" aria-live="polite">
+            <div class="chat-system">Chào mừng đến với Làng Khởi Nguyên!</div>
+          </div>
+          <form id="chat-form" class="chat-form">
+            <input id="chat-input" type="text" maxlength="140" placeholder="Nhập tin nhắn..." autocomplete="off" disabled>
+            <button id="chat-send" type="submit" disabled>Gửi</button>
+          </form>
+        </section>
+      </div>
+
+      <div class="controls-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> hoặc phím mũi tên để di chuyển</div>
+      <div id="join-overlay" class="join-overlay">
+        <div class="join-card">
+          <div class="join-emblem">✦</div>
+          <div class="eyebrow">CHÀO MỪNG NHÀ LỮ HÀNH</div>
+          <h2>Khám phá thế giới mới</h2>
+          <p>Đặt tên nhân vật để bước vào Làng Khởi Nguyên.</p>
+          <form id="join-form">
+            <label for="player-name">Tên nhân vật</label>
+            <input id="player-name" type="text" maxlength="16" value="An" placeholder="Ví dụ: An" required>
+            <button id="join-button" type="submit">Vào thế giới</button>
+          </form>
+          <small>Bản demo: mở 2 tab trình duyệt để thấy hai nhân vật cùng chơi.</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="below-game">
+      <div><strong>Mục tiêu bản demo</strong><p>Di chuyển · Nhìn thấy người chơi khác · Chat trực tuyến</p></div>
+      <div><strong>Điều khiển</strong><p>WASD / phím mũi tên · Nhấn Enter để gửi chat</p></div>
+    </section>
+    <footer>Phiên bản học tập 0.1 · Nhân vật và vị trí hiện chỉ lưu tạm trong bộ nhớ máy chủ.</footer>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/phaser@3.90.0/dist/phaser.min.js"></script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
