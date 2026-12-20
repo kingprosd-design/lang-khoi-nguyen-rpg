@@ -1,0 +1,18 @@
+{
+  "name": "rpg-2d-online-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bo mau game RPG 2D pixel online tren trinh duyet",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "5.3.0",
+    "socket.io": "4.8.4"
+  }
+}
